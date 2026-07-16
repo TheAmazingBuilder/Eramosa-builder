@@ -1,0 +1,181 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+/// Auth — local users for the community features (replaces Supabase Auth in
+/// the dev sandbox; in production this would be Supabase Auth).
+model AuthUser {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  password  String // hashed with scrypt
+  avatarUrl String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  sessions        AuthSession[]
+  profiles        CommunityProfile[]
+  profileLikes    ProfileLike[]
+  comments        CommunityComment[]
+  commentLikes    CommentLike[]
+  features        FeatureRequest[]
+  featureVotes    FeatureVote[]
+  eventSignups    EventSignup[]
+}
+
+/// Short-lived session token stored in a cookie. One user can have many
+/// sessions (multiple devices).
+model AuthSession {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  userId    String
+  user      AuthUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+/// Community gallery profile (a README showcase entry).
+model CommunityProfile {
+  id        String   @id @default(cuid())
+  name      String
+  username  String
+  bio       String
+  avatarUrl String?
+  techs     String // JSON-encoded string[] (SQLite has no array type)
+  likes     Int      @default(0)
+  authorId  String?
+  author    AuthUser? @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  likesBy ProfileLike[]
+
+  @@index([createdAt])
+}
+
+/// A like on a community profile. One per user.
+model ProfileLike {
+  id        String   @id @default(cuid())
+  profileId String
+  userId    String
+  createdAt DateTime @default(now())
+
+  profile CommunityProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  user    AuthUser         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([profileId, userId])
+}
+
+/// A community feedback comment.
+model CommunityComment {
+  id        String   @id @default(cuid())
+  text      String
+  authorName String // denormalized for fast reads + signed-out display
+  authorId  String?
+  avatarUrl String?
+  likes     Int      @default(0)
+  createdAt DateTime @default(now())
+
+  author AuthUser?  @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  likesBy CommentLike[]
+
+  @@index([createdAt])
+}
+
+/// A like on a comment. One per user.
+model CommentLike {
+  id        String   @id @default(cuid())
+  commentId String
+  userId    String
+  createdAt DateTime @default(now())
+
+  comment CommunityComment @relation(fields: [commentId], references: [id], onDelete: Cascade)
+  user    AuthUser         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([commentId, userId])
+}
+
+/// A feature request posted by the community.
+model FeatureRequest {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  category    String
+  status      String   @default("open") // open | planned | shipped
+  votes       Int      @default(0)
+  authorId    String?
+  authorName  String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  author AuthUser?       @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  votesBy FeatureVote[]
+
+  @@index([createdAt])
+  @@index([status])
+}
+
+/// A vote on a feature request. One per user.
+model FeatureVote {
+  id        String   @id @default(cuid())
+  featureId String
+  userId    String
+  createdAt DateTime @default(now())
+
+  feature FeatureRequest @relation(fields: [featureId], references: [id], onDelete: Cascade)
+  user    AuthUser       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([featureId, userId])
+}
+
+/// A community event (hackathon, live review, workshop).
+model CommunityEvent {
+  id             String   @id @default(cuid())
+  emoji          String
+  title          String
+  description    String
+  type           String // hackathon | live-review | workshop
+  date           DateTime
+  maxParticipants Int?
+  prize          String?
+  hostName       String?
+  createdAt      DateTime @default(now())
+
+  signups EventSignup[]
+
+  @@index([date])
+  @@index([type])
+}
+
+/// A user's signup for an event. One per user per event.
+model EventSignup {
+  id        String   @id @default(cuid())
+  eventId   String
+  userId    String
+  createdAt DateTime @default(now())
+
+  event CommunityEvent @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  user  AuthUser       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([eventId, userId])
+}
+
+/// Newsletter subscribers.
+model NewsletterSubscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  createdAt DateTime @default(now())
+}

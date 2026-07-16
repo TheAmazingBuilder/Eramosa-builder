@@ -1,0 +1,452 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+}
+
+/* ============================================
+   LIGHT MODE — "Editorial Studio"
+   Deep navy text on warm paper, dark blue accents
+   ============================================ */
+:root {
+  --radius: 0.75rem;
+
+  /* Surfaces — warm paper white with subtle blue tint */
+  --background: oklch(0.99 0.003 250);
+  --foreground: oklch(0.21 0.04 264);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.21 0.04 264);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.21 0.04 264);
+
+  /* Primary — dark blue */
+  --primary: oklch(0.35 0.13 264);
+  --primary-foreground: oklch(0.99 0.003 250);
+
+  --secondary: oklch(0.96 0.012 255);
+  --secondary-foreground: oklch(0.25 0.05 262);
+
+  --muted: oklch(0.965 0.008 255);
+  --muted-foreground: oklch(0.52 0.03 262);
+
+  --accent: oklch(0.94 0.025 255);
+  --accent-foreground: oklch(0.25 0.05 262);
+
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.9 0.012 255);
+  --input: oklch(0.92 0.012 255);
+  --ring: oklch(0.35 0.13 264);
+
+  --chart-1: oklch(0.45 0.18 264);
+  --chart-2: oklch(0.6 0.15 220);
+  --chart-3: oklch(0.55 0.13 200);
+  --chart-4: oklch(0.7 0.16 280);
+  --chart-5: oklch(0.65 0.18 320);
+
+  --sidebar: oklch(0.985 0.005 255);
+  --sidebar-foreground: oklch(0.21 0.04 264);
+  --sidebar-primary: oklch(0.35 0.13 264);
+  --sidebar-primary-foreground: oklch(0.99 0.003 250);
+  --sidebar-accent: oklch(0.94 0.025 255);
+  --sidebar-accent-foreground: oklch(0.25 0.05 262);
+  --sidebar-border: oklch(0.9 0.012 255);
+  --sidebar-ring: oklch(0.35 0.13 264);
+
+  /* Custom design tokens */
+  --gradient-mesh:
+    radial-gradient(ellipse 80% 60% at 20% 0%, color-mix(in oklab, var(--primary), transparent 88%), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 10%, color-mix(in oklab, var(--primary), transparent 92%), transparent 60%);
+  --brand-gradient: linear-gradient(135deg,
+    color-mix(in oklab, var(--primary), white 18%) 0%,
+    var(--primary) 45%,
+    color-mix(in oklab, var(--primary), black 18%) 100%);
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.04);
+  --shadow-card-hover: 0 4px 8px rgba(15, 23, 42, 0.06), 0 12px 28px rgba(15, 23, 42, 0.08);
+  --shadow-popover: 0 8px 24px rgba(15, 23, 42, 0.10), 0 16px 48px rgba(15, 23, 42, 0.08);
+}
+
+/* ============================================
+   DARK MODE — "Midnight Studio"
+   Deep navy black surfaces, brighter blue accents
+   ============================================ */
+.dark {
+  /* Deep navy black with subtle blue undertone */
+  --background: oklch(0.165 0.018 264);
+  --foreground: oklch(0.97 0.005 250);
+
+  --card: oklch(0.205 0.022 264);
+  --card-foreground: oklch(0.97 0.005 250);
+  --popover: oklch(0.22 0.025 264);
+  --popover-foreground: oklch(0.97 0.005 250);
+
+  /* Brighter blue for dark mode contrast */
+  --primary: oklch(0.62 0.17 263);
+  --primary-foreground: oklch(0.14 0.025 264);
+
+  --secondary: oklch(0.26 0.03 263);
+  --secondary-foreground: oklch(0.97 0.005 250);
+
+  --muted: oklch(0.24 0.025 263);
+  --muted-foreground: oklch(0.7 0.025 255);
+
+  --accent: oklch(0.3 0.05 263);
+  --accent-foreground: oklch(0.97 0.005 250);
+
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 10%);
+  --ring: oklch(0.62 0.17 263);
+
+  --chart-1: oklch(0.62 0.18 264);
+  --chart-2: oklch(0.65 0.15 220);
+  --chart-3: oklch(0.6 0.13 200);
+  --chart-4: oklch(0.7 0.16 280);
+  --chart-5: oklch(0.65 0.18 320);
+
+  --sidebar: oklch(0.19 0.02 264);
+  --sidebar-foreground: oklch(0.97 0.005 250);
+  --sidebar-primary: oklch(0.62 0.17 263);
+  --sidebar-primary-foreground: oklch(0.14 0.025 264);
+  --sidebar-accent: oklch(0.26 0.03 263);
+  --sidebar-accent-foreground: oklch(0.97 0.005 250);
+  --sidebar-border: oklch(1 0 0 / 8%);
+  --sidebar-ring: oklch(0.62 0.17 263);
+
+  --gradient-mesh:
+    radial-gradient(ellipse 80% 60% at 20% 0%, color-mix(in oklab, var(--primary), transparent 85%), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 10%, color-mix(in oklab, var(--primary), transparent 90%), transparent 60%);
+  --brand-gradient: linear-gradient(135deg,
+    color-mix(in oklab, var(--primary), white 22%) 0%,
+    var(--primary) 45%,
+    color-mix(in oklab, var(--primary), black 18%) 100%);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 12px rgba(0, 0, 0, 0.25);
+  --shadow-card-hover: 0 4px 8px rgba(0, 0, 0, 0.35), 0 12px 28px rgba(0, 0, 0, 0.3);
+  --shadow-popover: 0 8px 24px rgba(0, 0, 0, 0.4), 0 16px 48px rgba(0, 0, 0, 0.35);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1, "ss01" 1, "cv11" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background-color: color-mix(in oklab, var(--primary), transparent 70%);
+    color: var(--foreground);
+  }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background-color: color-mix(in oklab, var(--muted-foreground), transparent 65%);
+    border-radius: 5px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: color-mix(in oklab, var(--muted-foreground), transparent 40%);
+    background-clip: padding-box;
+  }
+}
+
+/* ============================================
+   Custom Scrollbar — slim, themed (utility class)
+   ============================================ */
+.scroll-studio::-webkit-scrollbar { width: 8px; height: 8px; }
+.scroll-studio::-webkit-scrollbar-track { background: transparent; }
+.scroll-studio::-webkit-scrollbar-thumb {
+  background-color: color-mix(in oklab, var(--muted-foreground), transparent 65%);
+  border-radius: 4px;
+}
+.scroll-studio::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(in oklab, var(--muted-foreground), transparent 45%);
+}
+
+/* ============================================
+   Glassmorphism surfaces
+   ============================================ */
+.glass {
+  background: color-mix(in oklab, var(--card), transparent 20%);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid color-mix(in oklab, var(--border), transparent 40%);
+}
+.glass-strong {
+  background: color-mix(in oklab, var(--card), transparent 8%);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+}
+
+/* ============================================
+   Mesh gradient background (header / hero)
+   ============================================ */
+.mesh-bg {
+  background-image: var(--gradient-mesh);
+  background-repeat: no-repeat;
+  background-attachment: local;
+}
+
+/* ============================================
+   Brand gradient text
+   ============================================ */
+.brand-grad {
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ============================================
+   Card hover lift
+   ============================================ */
+.lift {
+  transition:
+    transform 200ms cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.lift:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* ============================================
+   Markdown preview — GitHub README lookalike
+   ============================================ */
+.md-preview {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--md-fg, #1f2328);
+  word-wrap: break-word;
+}
+.dark .md-preview {
+  --md-fg: #e6edf3;
+  --md-border: #30363d;
+  --md-muted: #8b949e;
+  --md-bg-code: rgba(110, 118, 129, 0.2);
+  --md-bg-pre: #161b22;
+}
+.md-preview h1, .md-preview h2, .md-preview h3, .md-preview h4, .md-preview h5, .md-preview h6 {
+  margin-top: 24px;
+  margin-bottom: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.md-preview h1 { font-size: 2em; padding-bottom: 0.3em; border-bottom: 1px solid var(--md-border, #d0d7de); }
+.md-preview h2 { font-size: 1.5em; padding-bottom: 0.3em; border-bottom: 1px solid var(--md-border, #d0d7de); }
+.md-preview h3 { font-size: 1.25em; }
+.md-preview h4 { font-size: 1em; }
+.md-preview p { margin-top: 0; margin-bottom: 16px; }
+.md-preview a { color: #0969da; text-decoration: none; }
+.dark .md-preview a { color: #58a6ff; }
+.md-preview a:hover { text-decoration: underline; }
+.md-preview img { max-width: 100%; box-sizing: content-box; background-color: var(--md-bg, transparent); }
+.md-preview code {
+  padding: 0.2em 0.4em;
+  margin: 0;
+  font-size: 85%;
+  background-color: var(--md-bg-code, rgba(175, 184, 193, 0.2));
+  border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+.md-preview pre {
+  padding: 16px;
+  overflow: auto;
+  font-size: 85%;
+  line-height: 1.45;
+  background-color: var(--md-bg-pre, #f6f8fa);
+  border-radius: 6px;
+  margin-bottom: 16px;
+}
+.dark .md-preview pre { background-color: var(--md-bg-pre, #161b22); }
+.md-preview pre code { padding: 0; background: none; font-size: 100%; }
+.md-preview blockquote {
+  padding: 0 1em;
+  color: var(--md-muted, #656d76);
+  border-left: 0.25em solid var(--md-border, #d0d7de);
+  margin: 0 0 16px 0;
+}
+.md-preview ul, .md-preview ol { padding-left: 2em; margin-bottom: 16px; }
+.md-preview li { margin-top: 0.25em; }
+.md-preview hr {
+  height: 0.25em;
+  padding: 0;
+  margin: 24px 0;
+  background-color: var(--md-border, #d0d7de);
+  border: 0;
+}
+.md-preview table {
+  display: block;
+  width: 100%;
+  width: max-content;
+  max-width: 100%;
+  overflow: auto;
+  border-spacing: 0;
+  border-collapse: collapse;
+  margin-bottom: 16px;
+}
+.md-preview table th, .md-preview table td {
+  padding: 6px 13px;
+  border: 1px solid var(--md-border, #d0d7de);
+}
+.md-preview table tr { background-color: var(--md-bg, transparent); }
+.md-preview table tr:nth-child(2n) {
+  background-color: var(--md-bg-code, rgba(175, 184, 193, 0.12));
+}
+
+/* README preview theme overrides — let the preview pane render the README in
+   light or dark mode independently of the app theme, simulating how GitHub
+   renders the same README differently per user preference. The
+   [data-md-theme] attribute is set by the preview pane's theme toggle. */
+.md-preview[data-md-theme="dark"] {
+  --md-fg: #e6edf3;
+  --md-border: #30363d;
+  --md-muted: #8b949e;
+  --md-bg-code: rgba(110, 118, 129, 0.2);
+  --md-bg-pre: #161b22;
+}
+.md-preview[data-md-theme="dark"] a { color: #58a6ff; }
+.md-preview[data-md-theme="dark"] pre { background-color: var(--md-bg-pre, #161b22); }
+.md-preview[data-md-theme="light"] {
+  --md-fg: #1f2328;
+  --md-border: #d0d7de;
+  --md-muted: #656d76;
+  --md-bg-code: rgba(175, 184, 193, 0.2);
+  --md-bg-pre: #f6f8fa;
+}
+.md-preview[data-md-theme="light"] a { color: #0969da; }
+.md-preview[data-md-theme="light"] pre { background-color: var(--md-bg-pre, #f6f8fa); }
+
+/* ============================================
+   Typing cursor animation
+   ============================================ */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.typing-cursor {
+  animation: blink 1s step-end infinite;
+}
+
+/* ============================================
+   Subtle entrance animations
+   ============================================ */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-in-up {
+  animation: fade-in-up 320ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg,
+    transparent 0%,
+    color-mix(in oklab, var(--primary), transparent 75%) 50%,
+    transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* ============================================
+   Pulse dot (for live indicator)
+   ============================================ */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}
+.pulse-dot {
+  animation: pulse-dot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* ============================================
+   Grid pattern background (sidebar)
+   ============================================ */
+.grid-pattern {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--border), transparent 60%) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--border), transparent 60%) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* ============================================
+   Focus ring (keyboard nav)
+   ============================================ */
+.focus-ring:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* ============================================
+   Reduced motion — respect user preference
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================
+   Safe-area insets (iOS)
+   ============================================ */
+@supports (padding: env(safe-area-inset-bottom)) {
+  .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+  .safe-top { padding-top: env(safe-area-inset-top); }
+}
