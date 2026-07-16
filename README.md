@@ -2,7 +2,7 @@
 
 > The most complete GitHub profile README builder — 20 moods, 12 templates, AI bio generator, 60+ AI/ML tools, live preview, health score, and one-click deploy.
 
-[![Eramosa](https://img.shields.io/badge/Eramosa-1e3a8a?style=for-the-badge&logo=github&logoColor=white)](https://github.com/TheAmazingBuilder)
+[![Eramosa](https://img.shields.io/badge/Eramosa-1e3a8a?style=for-the-badge&logo=github&logoColor=white)](https://github.com/TheAmazingBuilder/Eramosa-builder)
 [![Next.js](https://img.shields.io/badge/Next.js_16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
@@ -299,7 +299,3 @@ Eramosa includes a full-screen community page accessible from the header:
 ## License
 
 MIT — see [LICENSE](LICENSE).
-
----
-
-<p align="center">Built with care by <a href="https://github.com/TheAmazingBuilder">@TheAmazingBuilder</a> · Open source · MIT licensed</p>
